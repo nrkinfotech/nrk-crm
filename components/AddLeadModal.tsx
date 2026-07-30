@@ -6,11 +6,13 @@ import { createLead } from "@/lib/api";
 interface Props {
   setLeads: React.Dispatch<React.SetStateAction<any[]>>;
   onClose: () => void;
+  teamUsers?: string[];
 }
 
 export default function AddLeadModal({
   setLeads,
   onClose,
+  teamUsers = [],
 }: Props) {
 
     const [form, setForm] = useState({
@@ -250,10 +252,11 @@ export default function AddLeadModal({
             className="w-full border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all bg-white"
           >
             <option value="Unassigned">Unassigned</option>
-            <option value="Neha Verma">Neha Verma</option>
-            <option value="Amit Singh">Amit Singh</option>
-            <option value="Priya Sharma">Priya Sharma</option>
-            <option value="Rahul Patel">Rahul Patel</option>
+            {teamUsers.map((user) => (
+              <option key={user} value={user}>
+                {user}
+              </option>
+            ))}
           </select>
 
           <div className="md:col-span-2 flex items-center gap-2">

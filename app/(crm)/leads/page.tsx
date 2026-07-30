@@ -5,38 +5,46 @@ import LeadToolbar from "@/components/LeadToolbar";
 import LeadDetailsDrawer from "@/components/LeadDetailsDrawer";
 import AddLeadModal from "@/components/AddLeadModal";
 import { useEffect, useState } from "react";
-import { getLeads } from "@/lib/api";
+import { getLeads, getAllCRMUsers } from "@/lib/api";
 import LeadTable from "@/components/LeadTable";
 
 export default function LeadsPage() {
   const [leads, setLeads] = useState<any[]>([]);
+  const [teamUsers, setTeamUsers] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedTab, setSelectedTab] = useState("all");
   const [search, setSearch] = useState("");
-const [source, setSource] = useState("all");
-const [status, setStatus] = useState("all");
-const [assignedTo, setAssignedTo] = useState("all");
-const [course, setCourse] = useState("all");
-const [selectedLead, setSelectedLead] = useState<any>(null);
-const [showAddLead, setShowAddLead] = useState(false);
+  const [source, setSource] = useState("all");
+  const [status, setStatus] = useState("all");
+  const [assignedTo, setAssignedTo] = useState("all");
+  const [course, setCourse] = useState("all");
+  const [selectedLead, setSelectedLead] = useState<any>(null);
+  const [showAddLead, setShowAddLead] = useState(false);
 
-const [currentPage, setCurrentPage] = useState(1);
-const LEADS_PER_PAGE = 10;
+  const [currentPage, setCurrentPage] = useState(1);
+  const LEADS_PER_PAGE = 10;
 
   useEffect(() => {
-    const fetchLeads = async () => {
+    const fetchData = async () => {
       try {
-        const data = await getLeads();
+        const [leadsData, usersData] = await Promise.all([
+          getLeads(),
+          getAllCRMUsers().catch(() => ({ data: [] }))
+        ]);
 
-        setLeads(data.data || []);
+        setLeads(leadsData.data || []);
+        if (usersData?.data && Array.isArray(usersData.data)) {
+          const names = usersData.data.map((u: any) => u.name).filter(Boolean);
+          setTeamUsers(names);
+        }
       } catch (error) {
-        console.error("Failed to fetch leads", error);
+        console.error("Failed to fetch data", error);
       } finally {
         setLoading(false);
       }
     };
 
-    fetchLeads();
+    fetchData();
   }, []);
 
   useEffect(() => {
@@ -138,6 +146,7 @@ const paginatedLeads = filteredLeads.slice(startIndex, endIndex);
         setAssignedTo={setAssignedTo}
         course={course}
         setCourse={setCourse}
+        teamUsers={teamUsers}
         onAddLead={() => setShowAddLead(true)}
       />
 
@@ -167,6 +176,7 @@ const paginatedLeads = filteredLeads.slice(startIndex, endIndex);
               setLeads={setLeads}
               setSelectedLead={setSelectedLead}
               selectedLead={selectedLead}
+              teamUsers={teamUsers}
             />
           )}
         </div>
@@ -175,6 +185,7 @@ const paginatedLeads = filteredLeads.slice(startIndex, endIndex);
           <AddLeadModal
             setLeads={setLeads}
             onClose={() => setShowAddLead(false)}
+            teamUsers={teamUsers}
           />
         )}
 

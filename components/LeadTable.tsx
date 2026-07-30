@@ -14,6 +14,7 @@ import {
     setLeads: React.Dispatch<React.SetStateAction<any[]>>;
     setSelectedLead: React.Dispatch<React.SetStateAction<any>>;
     selectedLead:any;
+    teamUsers?: string[];
   }
 
   const sourceColors: Record<string, string> = {
@@ -37,14 +38,6 @@ const statusOptions = [
     "Not Interested",
     "Free Classes Registered",
     "Demo Attended",
-  ];
-
-  const assignedUsers = [
-    "Unassigned",
-    "Neha Verma",
-    "Amit Singh",
-    "Priya Sharma",
-    "Rahul Patel",
   ];
 
   const statusColors: Record<string, string> = {
@@ -105,8 +98,16 @@ export default function LeadTable({
     leads,
     setLeads,
     setSelectedLead,
-    selectedLead
+    selectedLead,
+    teamUsers = []
 }:Props) {
+  const dynamicAssignedUsers = Array.from(
+    new Set([
+      "Unassigned",
+      ...teamUsers,
+      ...leads.map((l) => l.assignedTo).filter(Boolean),
+    ])
+  );
 
   // Get current user from localStorage
   const currentUser = typeof window !== 'undefined' ? JSON.parse(localStorage.getItem('crmUser') || '{}') : {};
@@ -391,7 +392,7 @@ value={status}
       }}
       className="border-0 bg-transparent text-sm font-semibold outline-none cursor-pointer hover:text-violet-600 transition-colors"
     >
-      {assignedUsers.map((user) => (
+      {dynamicAssignedUsers.map((user) => (
         <option key={user} value={user}>
           {user}
         </option>

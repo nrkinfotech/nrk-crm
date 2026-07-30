@@ -16,12 +16,12 @@ interface Props {
   setAssignedTo: React.Dispatch<React.SetStateAction<string>>;
   
   course: string;
-setCourse: React.Dispatch<React.SetStateAction<string>>;
+  setCourse: React.Dispatch<React.SetStateAction<string>>;
+
+  teamUsers?: string[];
 
   onAddLead: () => void;
 }
-
-
 
 export default function LeadToolbar({
     search,
@@ -34,6 +34,7 @@ export default function LeadToolbar({
     setAssignedTo,
     course,
     setCourse,
+    teamUsers = [],
     onAddLead,
   }: Props) {
   return (
@@ -101,15 +102,17 @@ export default function LeadToolbar({
 </select>
           {/* Assigned */}
           <select
-  value={assignedTo}
-  onChange={(e) => setAssignedTo(e.target.value)}
-  className="px-4 py-2.5 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all bg-white"
->
-<option value="all">Assigned To</option>
-<option value="Neha Verma">Neha Verma</option>
-<option value="Amit Singh">Amit Singh</option>
-<option value="Priya Sharma">Priya Sharma</option>
-<option value="Rahul Patel">Rahul Patel</option>
+            value={assignedTo}
+            onChange={(e) => setAssignedTo(e.target.value)}
+            className="px-4 py-2.5 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all bg-white"
+          >
+            <option value="all">Assigned To</option>
+            <option value="Unassigned">Unassigned</option>
+            {teamUsers.map((user) => (
+              <option key={user} value={user}>
+                {user}
+              </option>
+            ))}
           </select>
 
         </div>

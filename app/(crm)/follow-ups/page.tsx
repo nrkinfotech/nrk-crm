@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getLeads } from "@/lib/api";
+import { getLeads, getAllCRMUsers } from "@/lib/api";
 import { Phone, MessageCircle, Mail, Calendar, RefreshCw } from "lucide-react";
 
 export default function FollowUpsPage() {
   const [leads, setLeads] = useState<any[]>([]);
+  const [teamUsers, setTeamUsers] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [courseFilter, setCourseFilter] = useState("all");
@@ -14,17 +15,24 @@ export default function FollowUpsPage() {
   const [dateFilter, setDateFilter] = useState("all");
 
   useEffect(() => {
-    const fetchLeads = async () => {
+    const fetchData = async () => {
       try {
-        const data = await getLeads();
-        setLeads(data.data || []);
+        const [leadsData, usersData] = await Promise.all([
+          getLeads(),
+          getAllCRMUsers().catch(() => ({ data: [] }))
+        ]);
+        setLeads(leadsData.data || []);
+        if (usersData?.data && Array.isArray(usersData.data)) {
+          const names = usersData.data.map((u: any) => u.name).filter(Boolean);
+          setTeamUsers(names);
+        }
       } catch (error) {
         console.error(error);
       } finally {
         setLoading(false);
       }
     };
-    fetchLeads();
+    fetchData();
   }, []);
 
   const today = new Date();
@@ -209,10 +217,12 @@ export default function FollowUpsPage() {
             className="px-4 py-3 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 bg-white transition-all"
           >
             <option value="all">All Counselors</option>
-            <option value="Neha Verma">Neha Verma</option>
-            <option value="Amit Singh">Amit Singh</option>
-            <option value="Priya Sharma">Priya Sharma</option>
-            <option value="Rahul Patel">Rahul Patel</option>
+            <option value="Unassigned">Unassigned</option>
+            {teamUsers.map((user) => (
+              <option key={user} value={user}>
+                {user}
+              </option>
+            ))}
           </select>
 
           <select
