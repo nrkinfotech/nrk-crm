@@ -294,3 +294,13 @@ export const deleteCRMUser = async (id: string) => {
   const response = await api.delete(`/crm/users/${id}`);
   return response.data;
 };
+
+export const updateLeadDetails = async (id: string, updateData: any) => {
+  const response = await api.put(`/crm/leads/${id}`, updateData);
+  return response.data;
+};
+
+export const getCourses = async () => {
+  const response = await api.get("/crm/courses");
+  return response.data;
+};

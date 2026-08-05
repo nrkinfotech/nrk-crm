@@ -5,6 +5,7 @@ import {
     updateLeadDemo,
     updateLeadPriority,
     updateLeadFollowUp,
+    updateLeadDetails,
     deleteLead,
   } from "@/lib/api";
 
@@ -15,6 +16,8 @@ import {
     setSelectedLead: React.Dispatch<React.SetStateAction<any>>;
     selectedLead:any;
     teamUsers?: string[];
+    availableCourses?: string[];
+    onEditLead?: (lead: any) => void;
   }
 
   const sourceColors: Record<string, string> = {
@@ -99,13 +102,32 @@ export default function LeadTable({
     setLeads,
     setSelectedLead,
     selectedLead,
-    teamUsers = []
+    teamUsers = [],
+    availableCourses = [],
+    onEditLead
 }:Props) {
   const dynamicAssignedUsers = Array.from(
     new Set([
       "Unassigned",
       ...teamUsers,
       ...leads.map((l) => l.assignedTo).filter(Boolean),
+    ])
+  );
+
+  const allowedCourses = [
+    "Data Analytics",
+    "Data Science",
+    "Digital Marketing",
+    "Full Stack Developer",
+  ];
+
+  const allAvailableCourses = Array.from(
+    new Set([
+      ...allowedCourses,
+      ...availableCourses.filter((c) => allowedCourses.includes(c)),
+      ...leads
+        .map((l) => l.courseName)
+        .filter((c) => c && allowedCourses.includes(c)),
     ])
   );
 
@@ -275,11 +297,31 @@ selectedLead?._id===lead._id
 {/* COURSE */}
 
 <td className="p-5">
-
-<div className="text-gray-700 text-sm">
-{lead.courseName || "Lead"}
-</div>
-
+  <select
+    onClick={(e) => e.stopPropagation()}
+    value={lead.courseName || ""}
+    onChange={async (e) => {
+      const newCourse = e.target.value;
+      try {
+        await updateLeadDetails(lead._id, { courseName: newCourse });
+        setLeads((prev) =>
+          prev.map((item) =>
+            item._id === lead._id ? { ...item, courseName: newCourse } : item
+          )
+        );
+      } catch (error) {
+        console.log("Error updating course", error);
+      }
+    }}
+    className="px-3 py-1.5 rounded-xl border border-gray-200 bg-white text-xs font-semibold text-gray-800 outline-none cursor-pointer focus:ring-2 focus:ring-violet-500 shadow-sm hover:border-violet-400 transition-all max-w-[160px] truncate"
+  >
+    <option value="">Select Course</option>
+    {allAvailableCourses.map((course) => (
+      <option key={course} value={course}>
+        {course}
+      </option>
+    ))}
+  </select>
 </td>
 
 
@@ -390,10 +432,10 @@ value={status}
           console.log(error);
         }
       }}
-      className="border-0 bg-transparent text-sm font-semibold outline-none cursor-pointer hover:text-violet-600 transition-colors"
+      className="px-3 py-1.5 rounded-xl border border-gray-200 bg-white text-xs font-bold text-gray-900 outline-none cursor-pointer focus:ring-2 focus:ring-violet-500 shadow-sm hover:border-violet-400 transition-all min-w-[130px]"
     >
       {dynamicAssignedUsers.map((user) => (
-        <option key={user} value={user}>
+        <option key={user} value={user} className="text-gray-900 bg-white font-medium">
           {user}
         </option>
       ))}
@@ -463,7 +505,7 @@ value={status}
         console.log(error);
       }
     }}
-    className="px-4 py-2 rounded-xl text-xs border border-gray-300 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all"
+    className="px-4 py-2 rounded-xl text-xs border border-gray-300 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all text-gray-900 bg-white font-medium"
   />
 </td>
 
@@ -515,19 +557,32 @@ value={status}
 {/* delete */}
 
 <td className="p-5">
-
-{isAdmin && (
-<button
-  onClick={(e)=>{
-    e.stopPropagation();
-    handleDelete(lead._id);
-  }}
-  className="px-4 py-2 rounded-xl bg-red-50 text-red-600 text-xs font-bold hover:bg-red-100 transition-all border border-red-200 shadow-sm"
->
-  Delete
-</button>
-)}
-
+  <div className="flex items-center gap-2">
+    <button
+      onClick={(e) => {
+        e.stopPropagation();
+        if (onEditLead) {
+          onEditLead(lead);
+        } else {
+          setSelectedLead(lead);
+        }
+      }}
+      className="px-3 py-1.5 rounded-xl bg-violet-50 text-violet-700 text-xs font-bold hover:bg-violet-100 transition-all border border-violet-200 shadow-sm"
+    >
+      Edit
+    </button>
+    {isAdmin && (
+      <button
+        onClick={(e) => {
+          e.stopPropagation();
+          handleDelete(lead._id);
+        }}
+        className="px-3 py-1.5 rounded-xl bg-red-50 text-red-600 text-xs font-bold hover:bg-red-100 transition-all border border-red-200 shadow-sm"
+      >
+        Delete
+      </button>
+    )}
+  </div>
 </td>
 
 

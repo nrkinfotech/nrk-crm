@@ -7,13 +7,21 @@ interface Props {
   setLeads: React.Dispatch<React.SetStateAction<any[]>>;
   onClose: () => void;
   teamUsers?: string[];
+  availableCourses?: string[];
 }
 
 export default function AddLeadModal({
   setLeads,
   onClose,
   teamUsers = [],
+  availableCourses = [],
 }: Props) {
+  const courseList = [
+    "Data Analytics",
+    "Data Science",
+    "Digital Marketing",
+    "Full Stack Developer",
+  ];
 
     const [form, setForm] = useState({
         formType: "lead",
@@ -103,7 +111,7 @@ export default function AddLeadModal({
             placeholder="Full Name"
             value={form.fullName}
             onChange={handleChange}
-            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all"
+            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all text-gray-900 bg-white placeholder-gray-400 font-medium"
           />
 
           <input
@@ -111,7 +119,7 @@ export default function AddLeadModal({
             placeholder="Mobile Number"
             value={form.phoneNumber}
             onChange={handleChange}
-            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all"
+            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all text-gray-900 bg-white placeholder-gray-400 font-medium"
           />
 
           <input
@@ -119,7 +127,7 @@ export default function AddLeadModal({
             placeholder="Email"
             value={form.email}
             onChange={handleChange}
-            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all"
+            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all text-gray-900 bg-white placeholder-gray-400 font-medium"
           />
 
           <input
@@ -128,7 +136,7 @@ export default function AddLeadModal({
             placeholder="Date of Birth"
             value={form.dob}
             onChange={handleChange}
-            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all"
+            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all text-gray-900 bg-white placeholder-gray-400 font-medium"
           />
 
           <select
@@ -148,7 +156,7 @@ export default function AddLeadModal({
             placeholder="City"
             value={form.city}
             onChange={handleChange}
-            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all"
+            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all text-gray-900 bg-white placeholder-gray-400 font-medium"
           />
 
           <input
@@ -156,7 +164,7 @@ export default function AddLeadModal({
             placeholder="State"
             value={form.state}
             onChange={handleChange}
-            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all"
+            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all text-gray-900 bg-white placeholder-gray-400 font-medium"
           />
 
           <input
@@ -164,7 +172,7 @@ export default function AddLeadModal({
             placeholder="Pincode"
             value={form.pincode}
             onChange={handleChange}
-            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all"
+            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all text-gray-900 bg-white placeholder-gray-400 font-medium"
           />
 
           <input
@@ -180,7 +188,7 @@ export default function AddLeadModal({
             placeholder="Qualification"
             value={form.qualification}
             onChange={handleChange}
-            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all"
+            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all text-gray-900 bg-white placeholder-gray-400 font-medium"
           />
 
           <input
@@ -188,7 +196,7 @@ export default function AddLeadModal({
             placeholder="College"
             value={form.college}
             onChange={handleChange}
-            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all"
+            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all text-gray-900 bg-white placeholder-gray-400 font-medium"
           />
 
           <input
@@ -196,7 +204,7 @@ export default function AddLeadModal({
             placeholder="Passing Year"
             value={form.passingYear}
             onChange={handleChange}
-            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all"
+            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all text-gray-900 bg-white placeholder-gray-400 font-medium"
           />
 
           <input
@@ -204,7 +212,7 @@ export default function AddLeadModal({
             placeholder="Percentage"
             value={form.percentage}
             onChange={handleChange}
-            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all"
+            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all text-gray-900 bg-white placeholder-gray-400 font-medium"
           />
 
           <select
@@ -214,10 +222,11 @@ export default function AddLeadModal({
             className="w-full border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all bg-white"
           >
             <option value="">Select Course</option>
-            <option value="Data Analytics">Data Analytics</option>
-            <option value="Data Science">Data Science</option>
-            <option value="Digital Marketing">Digital Marketing</option>
-            <option value="Full Stack Developer">Full Stack Developer</option>
+            {courseList.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
           </select>
 
           <select

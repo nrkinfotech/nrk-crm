@@ -4,13 +4,15 @@ import LeadTabs from "@/components/LeadTabs";
 import LeadToolbar from "@/components/LeadToolbar";
 import LeadDetailsDrawer from "@/components/LeadDetailsDrawer";
 import AddLeadModal from "@/components/AddLeadModal";
+import EditLeadModal from "@/components/EditLeadModal";
 import { useEffect, useState } from "react";
-import { getLeads, getAllCRMUsers } from "@/lib/api";
+import { getLeads, getAllCRMUsers, getCourses } from "@/lib/api";
 import LeadTable from "@/components/LeadTable";
 
 export default function LeadsPage() {
   const [leads, setLeads] = useState<any[]>([]);
   const [teamUsers, setTeamUsers] = useState<string[]>([]);
+  const [availableCourses, setAvailableCourses] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedTab, setSelectedTab] = useState("all");
   const [search, setSearch] = useState("");
@@ -19,6 +21,7 @@ export default function LeadsPage() {
   const [assignedTo, setAssignedTo] = useState("all");
   const [course, setCourse] = useState("all");
   const [selectedLead, setSelectedLead] = useState<any>(null);
+  const [editingLead, setEditingLead] = useState<any>(null);
   const [showAddLead, setShowAddLead] = useState(false);
 
   const [currentPage, setCurrentPage] = useState(1);
@@ -27,15 +30,19 @@ export default function LeadsPage() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [leadsData, usersData] = await Promise.all([
+        const [leadsData, usersData, coursesData] = await Promise.all([
           getLeads(),
-          getAllCRMUsers().catch(() => ({ data: [] }))
+          getAllCRMUsers().catch(() => ({ data: [] })),
+          getCourses().catch(() => ({ data: [] }))
         ]);
 
         setLeads(leadsData.data || []);
         if (usersData?.data && Array.isArray(usersData.data)) {
           const names = usersData.data.map((u: any) => u.name).filter(Boolean);
           setTeamUsers(names);
+        }
+        if (coursesData?.data && Array.isArray(coursesData.data)) {
+          setAvailableCourses(coursesData.data);
         }
       } catch (error) {
         console.error("Failed to fetch data", error);
@@ -177,6 +184,8 @@ const paginatedLeads = filteredLeads.slice(startIndex, endIndex);
               setSelectedLead={setSelectedLead}
               selectedLead={selectedLead}
               teamUsers={teamUsers}
+              availableCourses={availableCourses}
+              onEditLead={(lead) => setEditingLead(lead)}
             />
           )}
         </div>
@@ -185,6 +194,17 @@ const paginatedLeads = filteredLeads.slice(startIndex, endIndex);
           <AddLeadModal
             setLeads={setLeads}
             onClose={() => setShowAddLead(false)}
+            teamUsers={teamUsers}
+            availableCourses={availableCourses}
+          />
+        )}
+
+        {editingLead && (
+          <EditLeadModal
+            lead={editingLead}
+            setLeads={setLeads}
+            onClose={() => setEditingLead(null)}
+            availableCourses={availableCourses}
             teamUsers={teamUsers}
           />
         )}

@@ -94,11 +94,10 @@ export default function LeadToolbar({
   className="px-4 py-2.5 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all bg-white"
 >
   <option value="all">All Courses</option>
-
-  <option value="Digital Marketing">Digital Marketing</option>
+  <option value="Data Analytics">Data Analytics</option>
   <option value="Data Science">Data Science</option>
-  <option value="Full Stack Development">Full Stack Development</option>
-  <option value="UI/UX Design">Data Analyst</option>
+  <option value="Digital Marketing">Digital Marketing</option>
+  <option value="Full Stack Developer">Full Stack Developer</option>
 </select>
           {/* Assigned */}
           <select

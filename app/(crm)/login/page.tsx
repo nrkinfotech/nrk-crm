@@ -161,6 +161,10 @@ router.push("/dashboard");
                     focus:ring-violet-500
                     focus:border-violet-500
                     transition-all
+                    text-gray-900
+                    bg-white
+                    placeholder-gray-400
+                    font-medium
                     "
                     />
                 </div>
@@ -184,6 +188,10 @@ router.push("/dashboard");
                     focus:ring-violet-500
                     focus:border-violet-500
                     transition-all
+                    text-gray-900
+                    bg-white
+                    placeholder-gray-400
+                    font-medium
                     "
                     />
                 </div>
