@@ -304,3 +304,20 @@ export const getCourses = async () => {
   const response = await api.get("/crm/courses");
   return response.data;
 };
+
+export const updateAdminProfile = async (name: string, email: string) => {
+  const response = await api.patch("/crm/auth/profile", { name, email });
+  return response.data;
+};
+
+export const changeUserPasswordById = async (
+  userId: string,
+  currentPassword: string,
+  newPassword: string
+) => {
+  const response = await api.patch(`/crm/users/${userId}/change-password`, {
+    currentPassword,
+    newPassword,
+  });
+  return response.data;
+};
