@@ -195,7 +195,7 @@ export default function LeadDetailsDrawer({ lead, setLeads }: Props) {
                   <textarea
                     value={notesValue}
                     onChange={(e) => setNotesValue(e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 resize-none"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 resize-none text-gray-900 bg-white placeholder-gray-400 font-medium"
                     rows={3}
                   />
                   <button

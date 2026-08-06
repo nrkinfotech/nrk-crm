@@ -219,16 +219,16 @@ const paginatedLeads = filteredLeads.slice(startIndex, endIndex);
 
       {filteredLeads.length > 0 && (
         <div className="bg-white rounded-2xl border border-gray-200 shadow-lg p-6 mt-8">
-          <div className="flex items-center justify-between">
-            <p className="text-sm text-gray-600 font-medium">
-              Showing {startIndex + 1}–{Math.min(endIndex, filteredLeads.length)} of {filteredLeads.length} leads
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <p className="text-sm text-gray-900 font-semibold">
+              Showing <span className="font-bold text-violet-700">{startIndex + 1}–{Math.min(endIndex, filteredLeads.length)}</span> of <span className="font-bold text-gray-900">{filteredLeads.length}</span> leads
             </p>
 
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
                 disabled={currentPage === 1}
-                className="px-4 py-2 rounded-xl border border-gray-300 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all font-medium text-sm"
+                className="px-4 py-2 rounded-xl border border-gray-300 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all font-semibold text-sm text-gray-800 bg-white shadow-sm"
               >
                 Previous
               </button>
@@ -245,10 +245,10 @@ const paginatedLeads = filteredLeads.slice(startIndex, endIndex);
                     <button
                       key={page}
                       onClick={() => setCurrentPage(page)}
-                      className={`w-10 h-10 rounded-xl border transition-all font-medium text-sm ${
+                      className={`w-10 h-10 rounded-xl border transition-all font-semibold text-sm ${
                         currentPage === page
-                          ? "bg-gradient-to-r from-green-600 to-green-700 text-white border-green-600 shadow-md"
-                          : "hover:bg-gray-50 border-gray-300"
+                          ? "bg-gradient-to-r from-violet-600 to-violet-700 text-white border-violet-600 shadow-md"
+                          : "hover:bg-gray-50 border-gray-300 text-gray-800 bg-white"
                       }`}
                     >
                       {page}
@@ -261,7 +261,7 @@ const paginatedLeads = filteredLeads.slice(startIndex, endIndex);
                   page === currentPage + 3
                 ) {
                   return (
-                    <span key={page} className="px-2 text-gray-400">
+                    <span key={page} className="px-2 text-gray-500 font-bold">
                       ...
                     </span>
                   );
@@ -275,7 +275,7 @@ const paginatedLeads = filteredLeads.slice(startIndex, endIndex);
                   setCurrentPage((p) => Math.min(p + 1, totalPages))
                 }
                 disabled={currentPage === totalPages}
-                className="px-4 py-2 rounded-xl border border-gray-300 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all font-medium text-sm"
+                className="px-4 py-2 rounded-xl border border-gray-300 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all font-semibold text-sm text-gray-800 bg-white shadow-sm"
               >
                 Next
               </button>

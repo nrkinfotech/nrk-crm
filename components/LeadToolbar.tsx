@@ -55,7 +55,7 @@ export default function LeadToolbar({
   value={search}
   onChange={(e) => setSearch(e.target.value)}
   placeholder="Search leads..."
-  className="pl-10 pr-4 py-2.5 w-72 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all"
+  className="pl-10 pr-4 py-2.5 w-72 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all text-gray-900 bg-white placeholder-gray-400 font-medium text-sm"
 />
           </div>
 
@@ -63,7 +63,7 @@ export default function LeadToolbar({
           <select
   value={source}
   onChange={(e) => setSource(e.target.value)}
-  className="px-4 py-2.5 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all bg-white"
+  className="px-4 py-2.5 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all bg-white text-gray-900 font-medium text-sm"
 >
 <option value="all">All Sources</option>
 <option value="Request Call">Request Call</option>
@@ -77,7 +77,7 @@ export default function LeadToolbar({
           <select
   value={status}
   onChange={(e) => setStatus(e.target.value)}
-  className="px-4 py-2.5 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all bg-white"
+  className="px-4 py-2.5 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all bg-white text-gray-900 font-medium text-sm"
 >
 <option value="all">All Status</option>
 <option value="New Lead">New Lead</option>
@@ -91,7 +91,7 @@ export default function LeadToolbar({
 <select
   value={course}
   onChange={(e) => setCourse(e.target.value)}
-  className="px-4 py-2.5 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all bg-white"
+  className="px-4 py-2.5 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all bg-white text-gray-900 font-medium text-sm"
 >
   <option value="all">All Courses</option>
   <option value="Data Analytics">Data Analytics</option>
@@ -103,7 +103,7 @@ export default function LeadToolbar({
           <select
             value={assignedTo}
             onChange={(e) => setAssignedTo(e.target.value)}
-            className="px-4 py-2.5 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all bg-white"
+            className="px-4 py-2.5 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all bg-white text-gray-900 font-medium text-sm"
           >
             <option value="all">Assigned To</option>
             <option value="Unassigned">Unassigned</option>
