@@ -30,7 +30,7 @@ export default function CRMLayout({
 
     // Redirect if no token
     if (!token) {
-      router.push("/crm/login");
+      router.push("/login");
     }
 
 

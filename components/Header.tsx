@@ -35,7 +35,7 @@ export default function Header(){
         localStorage.removeItem("crmToken");
         localStorage.removeItem("crmUser");
 
-        router.push("/crm/login");
+        router.push("/login");
 
     };
 
