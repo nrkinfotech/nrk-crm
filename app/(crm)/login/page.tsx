@@ -52,7 +52,7 @@ localStorage.setItem(
   JSON.stringify(res.data.admin || res.data.user)
 );
 
-router.push("/dashboard");
+router.push("/crm/dashboard");
 
 
         }
