@@ -20,10 +20,14 @@ export default function CRMLoginPage() {
     try {
       setLoading(true);
 
+      const baseUrl =
+        process.env.NEXT_PUBLIC_BACKEND_URL ||
+        "https://api.nrkinfotech.com/api";
+
       const endpoint =
         loginType === "admin"
-          ? `${process.env.NEXT_PUBLIC_BACKEND_URL}/crm/auth/login`
-          : `${process.env.NEXT_PUBLIC_BACKEND_URL}/crm/users/login`;
+          ? `${baseUrl}/crm/auth/login`
+          : `${baseUrl}/crm/users/login`;
 
       console.log("API URL:", endpoint);
 
