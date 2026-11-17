@@ -321,3 +321,14 @@ export const changeUserPasswordById = async (
   });
   return response.data;
 };
+
+export const resetAdminPasswordDirectly = async (
+  email: string,
+  newPassword: string
+) => {
+  const response = await api.post("/crm/auth/reset-password", {
+    email,
+    newPassword,
+  });
+  return response.data;
+};

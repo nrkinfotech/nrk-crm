@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import axios from "axios";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, KeyRound, X, CheckCircle, AlertCircle } from "lucide-react";
+import { resetAdminPasswordDirectly } from "@/lib/api";
 
 export default function CRMLoginPage() {
   const router = useRouter();
@@ -13,6 +14,18 @@ export default function CRMLoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [loginType, setLoginType] = useState<"admin" | "user">("admin");
   const [loading, setLoading] = useState(false);
+
+  // Reset Password Modal State
+  const [showResetModal, setShowResetModal] = useState(false);
+  const [resetEmail, setResetEmail] = useState("");
+  const [resetNewPassword, setResetNewPassword] = useState("");
+  const [resetConfirmPassword, setResetConfirmPassword] = useState("");
+  const [showResetPassword, setShowResetPassword] = useState(false);
+  const [resetLoading, setResetLoading] = useState(false);
+  const [resetMessage, setResetMessage] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,6 +63,61 @@ export default function CRMLoginPage() {
       alert("Invalid email or password");
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleResetPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setResetMessage(null);
+
+    if (!resetEmail || !resetNewPassword || !resetConfirmPassword) {
+      setResetMessage({
+        type: "error",
+        text: "Please fill in all fields",
+      });
+      return;
+    }
+
+    if (resetNewPassword.length < 6) {
+      setResetMessage({
+        type: "error",
+        text: "New password must be at least 6 characters",
+      });
+      return;
+    }
+
+    if (resetNewPassword !== resetConfirmPassword) {
+      setResetMessage({
+        type: "error",
+        text: "Passwords do not match",
+      });
+      return;
+    }
+
+    setResetLoading(true);
+    try {
+      const res = await resetAdminPasswordDirectly(resetEmail, resetNewPassword);
+      setResetMessage({
+        type: "success",
+        text: res.message || "Password reset successfully! You can now log in.",
+      });
+
+      // Pre-fill email and clear inputs
+      setEmail(resetEmail);
+      setTimeout(() => {
+        setShowResetModal(false);
+        setResetEmail("");
+        setResetNewPassword("");
+        setResetConfirmPassword("");
+        setResetMessage(null);
+      }, 2000);
+    } catch (err: any) {
+      setResetMessage({
+        type: "error",
+        text: err.response?.data?.message || "Failed to reset admin password",
+      });
+    } finally {
+      setResetLoading(false);
     }
   };
 
@@ -123,7 +191,7 @@ export default function CRMLoginPage() {
           />
         </div>
 
-        <div className="mb-8">
+        <div className="mb-4">
           <label className="block text-sm font-semibold text-gray-700 mb-2">
             Password
           </label>
@@ -146,6 +214,21 @@ export default function CRMLoginPage() {
           </div>
         </div>
 
+        {/* Forgot / Reset Password link */}
+        <div className="flex justify-end mb-6">
+          <button
+            type="button"
+            onClick={() => {
+              setResetEmail(email);
+              setShowResetModal(true);
+              setResetMessage(null);
+            }}
+            className="text-xs font-semibold text-green-700 hover:text-green-800 hover:underline transition-colors"
+          >
+            Forgot or reset admin password?
+          </button>
+        </div>
+
         <button
           disabled={loading}
           className="w-full bg-gradient-to-r from-green-600 to-green-700 text-white py-4 rounded-xl font-semibold hover:from-green-700 hover:to-green-800 transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
@@ -157,6 +240,123 @@ export default function CRMLoginPage() {
           Secure login powered by NRK Infotech
         </p>
       </form>
+
+      {/* RESET ADMIN PASSWORD MODAL */}
+      {showResetModal && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-white w-full max-w-md rounded-3xl p-6 md:p-8 shadow-2xl border border-gray-100">
+            <div className="flex items-center justify-between border-b pb-4 mb-6">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-green-100 text-green-700 flex items-center justify-center">
+                  <KeyRound size={20} />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-gray-900">
+                    Reset Admin Password
+                  </h3>
+                  <p className="text-xs text-gray-500">
+                    Set a new password for your admin account
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowResetModal(false)}
+                className="w-9 h-9 rounded-xl bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-500 transition-all"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <form onSubmit={handleResetPassword} className="space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-2">
+                  Admin Email Address *
+                </label>
+                <input
+                  type="email"
+                  value={resetEmail}
+                  onChange={(e) => setResetEmail(e.target.value)}
+                  placeholder="admin@nrkinfotech.com"
+                  required
+                  className="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all text-gray-900 bg-white placeholder-gray-400 font-medium text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-2">
+                  New Password * (min 6 characters)
+                </label>
+                <div className="relative">
+                  <input
+                    type={showResetPassword ? "text" : "password"}
+                    value={resetNewPassword}
+                    onChange={(e) => setResetNewPassword(e.target.value)}
+                    placeholder="Enter new password"
+                    required
+                    className="w-full border border-gray-300 rounded-xl px-4 py-3 pr-12 outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all text-gray-900 bg-white placeholder-gray-400 font-medium text-sm"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowResetPassword(!showResetPassword)}
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors p-1"
+                  >
+                    {showResetPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-2">
+                  Confirm New Password *
+                </label>
+                <input
+                  type={showResetPassword ? "text" : "password"}
+                  value={resetConfirmPassword}
+                  onChange={(e) => setResetConfirmPassword(e.target.value)}
+                  placeholder="Confirm new password"
+                  required
+                  className="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all text-gray-900 bg-white placeholder-gray-400 font-medium text-sm"
+                />
+              </div>
+
+              {resetMessage && (
+                <div
+                  className={`flex items-center gap-3 p-3.5 rounded-xl border text-sm ${
+                    resetMessage.type === "success"
+                      ? "bg-green-50 text-green-700 border-green-200"
+                      : "bg-red-50 text-red-700 border-red-200"
+                  }`}
+                >
+                  {resetMessage.type === "success" ? (
+                    <CheckCircle size={18} className="shrink-0" />
+                  ) : (
+                    <AlertCircle size={18} className="shrink-0" />
+                  )}
+                  <span>{resetMessage.text}</span>
+                </div>
+              )}
+
+              <div className="flex justify-end gap-3 pt-4 border-t">
+                <button
+                  type="button"
+                  onClick={() => setShowResetModal(false)}
+                  className="px-4 py-2.5 rounded-xl border border-gray-300 text-gray-700 hover:bg-gray-50 font-semibold text-sm transition-all"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={resetLoading}
+                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-green-600 to-green-700 text-white font-semibold text-sm shadow-md hover:from-green-700 hover:to-green-800 disabled:opacity-50 transition-all"
+                >
+                  {resetLoading ? "Resetting..." : "Reset Password"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
