@@ -9,6 +9,8 @@ interface Props {
   onClose: () => void;
   teamUsers?: string[];
   availableCourses?: string[];
+  defaultFormType?: string;
+  defaultLeadType?: string;
 }
 
 export default function AddLeadModal({
@@ -16,6 +18,8 @@ export default function AddLeadModal({
   onClose,
   teamUsers = [],
   availableCourses = [],
+  defaultFormType = "lead",
+  defaultLeadType = "Manual",
 }: Props) {
   const allowedCourses = [
     "Data Analytics",
@@ -32,13 +36,13 @@ export default function AddLeadModal({
   );
 
   const [form, setForm] = useState({
-    formType: "lead",
+    formType: defaultFormType,
     fullName: "",
     email: "",
     phoneNumber: "",
     courseName: "",
     leadSource: "Manual",
-    leadType: "Manual",
+    leadType: defaultLeadType,
     assignedTo: "Unassigned",
     status: "New Lead",
     dob: "",

@@ -21,6 +21,8 @@ interface Props {
   teamUsers?: string[];
 
   onAddLead: () => void;
+  hideSourceFilter?: boolean;
+  addButtonLabel?: string;
 }
 
 export default function LeadToolbar({
@@ -36,6 +38,8 @@ export default function LeadToolbar({
     setCourse,
     teamUsers = [],
     onAddLead,
+    hideSourceFilter = false,
+    addButtonLabel = "Add Lead",
   }: Props) {
   return (
     <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-5 mb-6">
@@ -60,18 +64,20 @@ export default function LeadToolbar({
           </div>
 
           {/* Source */}
-          <select
-  value={source}
-  onChange={(e) => setSource(e.target.value)}
-  className="px-4 py-2.5 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all bg-white text-gray-900 font-medium text-sm"
->
-<option value="all">All Sources</option>
-<option value="Request Call">Request Call</option>
-<option value="Website Lead">Website Lead</option>
-<option value="Download Brochure">Download Brochure</option>
-<option value="Admission">Admission</option>
-<option value="Free Live Class">Free Live Class</option>
-          </select>
+          {!hideSourceFilter && (
+            <select
+              value={source}
+              onChange={(e) => setSource(e.target.value)}
+              className="px-4 py-2.5 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all bg-white text-gray-900 font-medium text-sm"
+            >
+              <option value="all">All Sources</option>
+              <option value="Request Call">Request Call</option>
+              <option value="Website Lead">Website Lead</option>
+              <option value="Download Brochure">Download Brochure</option>
+              <option value="Admission">Admission</option>
+              <option value="Free Live Class">Free Live Class</option>
+            </select>
+          )}
 
           {/* Status */}
           <select
@@ -124,7 +130,7 @@ export default function LeadToolbar({
   className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-violet-600 text-white hover:bg-violet-700 transition-all font-medium text-sm shadow-sm hover:shadow-md"
 >
   <Plus size={18} />
-  Add Lead
+  {addButtonLabel}
 </button>
 
         </div>

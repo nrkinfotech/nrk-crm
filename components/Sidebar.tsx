@@ -14,7 +14,8 @@ import {
   BarChart3,
   Settings,
   Plug,
-  FileSpreadsheet
+  FileSpreadsheet,
+  GraduationCap
 } from "lucide-react";
 
 
@@ -28,6 +29,11 @@ const allMenu = [
     name: "Leads",
     icon: Users,
     path: "/leads",
+  },
+  {
+    name: "Admission",
+    icon: GraduationCap,
+    path: "/admission",
   },
   {
     name: "Integration",

@@ -13,7 +13,7 @@ import {
   Save,
   Edit2,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { updateLeadNotes } from "@/lib/api";
 import WhatsAppModal from "./WhatsAppModal";
 
@@ -38,6 +38,11 @@ export default function LeadDetailsDrawer({ lead, setLeads }: Props) {
   const [notesValue, setNotesValue] = useState(lead?.leadNotes || "");
   const [saving, setSaving] = useState(false);
   const [showWhatsApp, setShowWhatsApp] = useState(false);
+
+  useEffect(() => {
+    setNotesValue(lead?.leadNotes || "");
+    setEditingNotes(false);
+  }, [lead?._id, lead?.leadNotes]);
 
   if (!lead) {
     return (
@@ -243,6 +248,50 @@ export default function LeadDetailsDrawer({ lead, setLeads }: Props) {
               )}
             </div>
           </div>
+
+        {(() => {
+          const location = [lead.city, lead.state, lead.pincode]
+            .filter(Boolean)
+            .join(", ");
+          const admissionRows = [
+            {
+              label: "Date of Birth",
+              value: lead.dob ? new Date(lead.dob).toLocaleDateString() : "",
+            },
+            { label: "Gender", value: lead.gender },
+            { label: "Location", value: location },
+            { label: "Address", value: lead.address },
+            { label: "Qualification", value: lead.qualification },
+            { label: "College", value: lead.college },
+            { label: "Passing Year", value: lead.passingYear },
+            { label: "Percentage", value: lead.percentage },
+            { label: "Batch Preference", value: lead.batchPreference },
+            { label: "Payment Option", value: lead.paymentOption },
+          ].filter((row) => Boolean(row.value));
+
+          if (admissionRows.length === 0) return null;
+
+          return (
+            <div className="mt-6 pt-6 border-t border-gray-200">
+              <h4 className="font-semibold text-sm uppercase tracking-wider text-gray-700 mb-4">
+                Admission Form Details
+              </h4>
+              <div className="space-y-3">
+                {admissionRows.map((row) => (
+                  <div
+                    key={row.label}
+                    className="flex justify-between gap-4 text-sm"
+                  >
+                    <span className="text-gray-500 shrink-0">{row.label}</span>
+                    <span className="font-medium text-right text-gray-900 break-words">
+                      {row.value}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })()}
 
         </div>
 
